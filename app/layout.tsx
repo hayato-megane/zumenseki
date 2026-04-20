@@ -1,13 +1,19 @@
+import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
 import "./globals.css"
-import Providers from "./providers"
-
-const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "PDFメガネ - PDF面積測定アプリ",
-  description: "PDFをアップロードするだけで、AIがあなたの質問に何でも答えます。",
+  title: "ズメンセキ - PDF図面かんたん測量",
+  description: "PDFファイルから簡単に面積測定ができるWebアプリケーション",
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
+    generator: 'v0.app'
 }
 
 export default function RootLayout({
@@ -17,12 +23,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ja">
-      <body className={inter.className}>
-        <Providers>
-          {children}
-        </Providers>
-      </body>
+      <head>
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="googlebot" content="noindex, nofollow" />
+      </head>
+      <body>{children}</body>
     </html>
   )
 }
-
